@@ -23,7 +23,13 @@
     "textOk": "Sobib",
     "textImage": "Pilt",
     "textFormat": "Vorming",
-    "textShape": "Kujund"
+    "textShape": "Kujund",
+    "textEvenPage": "Paaris leht",
+    "textFootnote": "Joonealune märkus",
+    "textTable": "Tabel",
+    "textPosition": "Asukoht",
+    "textColumns": "Veerud",
+    "textRows": "Read"
   },
   "Common": {
     "Collaboration": {
@@ -56,7 +62,10 @@
       "textBold": "Paks kiri",
       "textImage": "Pilt",
       "textShd": "Taustavärv",
-      "textShape": "Kujund"
+      "textShape": "Kujund",
+      "textPosition": "Asukoht",
+      "textSubScript": "Alaindeks",
+      "textSuperScript": "Ülaindeks"
     },
     "VersionHistory": {
       "textBack": "Tagasi",
@@ -129,7 +138,14 @@
     "textStyle": "Stiil",
     "textShape": "Kujund",
     "textAlign": "Joondumine",
-    "textBackground": "Taust"
+    "textBackground": "Taust",
+    "textTable": "Tabel",
+    "textPageNumbering": "Lehtede nummerdus",
+    "textDifferentFirstPage": "Esimene leht on erinev",
+    "textDifferentOddAndEvenPages": "Paaris ja paaritud lehed on erinevad",
+    "textSubscript": "Alaindeks",
+    "textSuperscript": "Ülaindeks",
+    "textPt": "pt"
   },
   "Settings": {
     "textBack": "Tagasi",
@@ -203,7 +219,8 @@
     "textMobileView": "Mobiilivaade",
     "textNoMatches": "Vasteid pole",
     "textColorSchemes": "Värvikombinatsioonid",
-    "textAddToFavorites": "Lisa lemmikuks"
+    "textAddToFavorites": "Lisa lemmikuks",
+    "textDownloadAs": "Laadi alla kui"
   },
   "ContextMenu": {
     "txtWarnUrl": "Sellel lingil klõpsimine võib olla ohtlik sinu seadmele ja andmetele. See asukoht/aadress võib olla ebaturvaline:<br>{0}<br>Kas oled kindel, et soovid jätkata?",
@@ -213,7 +230,9 @@
     "menuEdit": "Muuda",
     "menuAddLink": "Lisa link",
     "textCancel": "Katkesta",
-    "textOk": "Sobib"
+    "textOk": "Sobib",
+    "textColumns": "Veerud",
+    "textRows": "Read"
   },
   "Error": {
     "convertationTimeoutText": "Teisendamise aegumise ülempiir on käes.",
@@ -252,7 +271,8 @@
     "notcriticalErrorTitle": "Hoiatus",
     "errorUpdateVersionOnDisconnect": "Ühendus on taastunud ja faili versioon on muutunud.<br>Enne, kui saad tööd jätkata ja tagada, et mitte midagi ei lähe kaotsi, pead laadima faili alla või kopeerima tema sisu ning seejärel laadima selle lehe.",
     "errorTextFormWrongFormat": "Sisestatud väärtus ei vasta välja vormingule.",
-    "errorSubmit": "Saatmine ei õnnestunud."
+    "errorSubmit": "Saatmine ei õnnestunud.",
+    "uploadDocSizeMessage": "Dokumendi suuruse ülempiir on ületatud."
   },
   "LongActions": {
     "downloadTextText": "Laadin dokumenti alla...",

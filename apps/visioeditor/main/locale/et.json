@@ -272,5 +272,10 @@
   "VE.Views.FileMenuPanels.DocumentRights.txtAccessRights": "Ligipääsuõigused",
   "VE.Views.FileMenuPanels.DocumentRights.txtBtnAccessRights": "Muuda ligipääsuõigusi",
   "VE.Views.FileMenuPanels.Settings.okButtonText": "Rakenda",
-  "VE.Views.FileMenuPanels.Settings.txtAdvancedSettings": "Täiendavad seadistused"
+  "VE.Views.FileMenuPanels.Settings.txtAdvancedSettings": "Täiendavad seadistused",
+  "VE.Views.FileMenu.btnReturnCaption": "Tagasi dokumendi juurde",
+  "VE.Views.FileMenu.btnDownloadCaption": "Laadi alla kui",
+  "VE.Views.FileMenuPanels.CreateNew.txtBlank": "Tühi dokument",
+  "VE.Controllers.Main.uploadDocSizeMessage": "Dokumendi suuruse ülempiir on ületatud.",
+  "VE.Controllers.Main.textUpdateVersion": "Seda dokumenti ei saa hetkel muuta.<br>Proovin uuendada faili, palun oota…"
 }
