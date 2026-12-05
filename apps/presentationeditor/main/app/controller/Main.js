@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Euro-Office contributors and Halo Business, see MODIFICATIONS.txt
  */
 /**
  *    Main.js
@@ -658,7 +659,6 @@ define([
              },
 
             onSuggest: function() {
-                window.open('{{SUGGEST_URL}}', "_blank");
             },
 
             closeEditor: function() {
@@ -1203,9 +1203,9 @@ define([
                         buttons: buttons,
                         primary: primary,
                         callback: function(btn) {
-                            if (btn == 'buynow')
+                            if (btn == 'buynow' && '{{PUBLISHER_URL}}')
                                 window.open('{{PUBLISHER_URL}}', "_blank");
-                            else if (btn == 'contact')
+                            else if (btn == 'contact' && '{{SALES_EMAIL}}')
                                 window.open('mailto:{{SALES_EMAIL}}', "_blank");
                         }
                     });
@@ -1393,7 +1393,7 @@ define([
                 this.appOptions.isRestrictedEdit = !this.appOptions.isEdit && this.appOptions.canComments;
                 this.appOptions.canSaveToFile = this.appOptions.isEdit || this.appOptions.isRestrictedEdit;
                 this.appOptions.showSaveButton = this.appOptions.isEdit;
-                this.appOptions.canSuggest     = !((typeof (this.editorConfig.customization) == 'object') && this.editorConfig.customization.suggestFeature===false);
+                this.appOptions.canSuggest     = false;
                 this.appOptions.canCopy        = this.permissions.copy !== false;
 
                 this.appOptions.compactHeader = this.appOptions.customization && (typeof (this.appOptions.customization) == 'object') && !!this.appOptions.customization.compactHeader;

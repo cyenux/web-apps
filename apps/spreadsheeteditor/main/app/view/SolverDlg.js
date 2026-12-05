@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
+ */
+
 /**
  *  SolverDlg.js
  *
@@ -280,10 +285,7 @@ define([
             });
 
             var lblNotSupported = $window.find('#solver-dlg-not-supported');
-            lblNotSupported.html(this.textNotSupported.replace(/%1/g, '<span class="link">' + this.textTellUs + '</span>'));
-            lblNotSupported.find('span').on('click', function (e) {
-                window.open('{{SUGGEST_URL}}', "_blank");
-            });
+            lblNotSupported.html(this.textNotSupported.replace(/%1/g, this.textTellUs));
 
             this.btnOk = _.find(this.getFooterButtons(), function (item) {
                 return (item.$el && item.$el.find('.primary').addBack().filter('.primary').length>0);

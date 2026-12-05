@@ -32,6 +32,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+/*
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
+ */
 /**
  *    LeftMenu.js
  *
@@ -108,13 +112,7 @@ define([
                 iconCls: 'btn-menu-support',
                 disabled: true
             });
-            this.btnSupport.on('click', _.bind(function() {
-                var config = this.mode.customization;
-                config && !!config.feedback && !!config.feedback.url ?
-                    window.open(config.feedback.url) :
-                    window.open('{{SUPPORT_URL}}');
-                Common.NotificationCenter.trigger('edit:complete', this);
-            }, this));
+            this.btnSupport.hide();
 
             /** coauthoring begin **/
             this.btnComments = new Common.UI.Button({
@@ -515,7 +513,7 @@ define([
         },
 
         setButtons: function () {
-            var allButtons = [this.btnSearchBar, this.btnComments, this.btnChat, this.btnNavigation, this.btnThumbnails, this.btnSupport, this.btnAbout];
+            var allButtons = [this.btnSearchBar, this.btnComments, this.btnChat, this.btnNavigation, this.btnThumbnails, this.btnAbout];
             Common.UI.SideMenu.prototype.setButtons.apply(this, [allButtons]);
         },
 

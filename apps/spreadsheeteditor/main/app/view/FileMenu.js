@@ -32,6 +32,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+/*
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
+ */
 define([
     'text!spreadsheeteditor/main/app/template/FileMenu.template',
     'underscore',
@@ -432,8 +436,8 @@ define([
             isVisible = this.mode.canBack;
             this.miBack[isVisible ?'show':'hide']();
 
-            isVisible = this.mode.canSuggest;
-            this.miSuggest[isVisible ?'show':'hide']();
+            isVisible = false;
+            this.miSuggest.hide();
 
             if (!this.customizationDone) {
                 this.customizationDone = true;

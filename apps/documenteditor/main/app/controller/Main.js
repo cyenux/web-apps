@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Euro-Office contributors and Halo Business, see MODIFICATIONS.txt
  */
 /**
  *  Main.js
@@ -1023,7 +1024,6 @@ define([
             },
 
             onSuggest: function() {
-                window.open('{{SUGGEST_URL}}', "_blank");
             },
 
             closeEditor: function() {
@@ -1648,9 +1648,9 @@ define([
                         buttons: buttons,
                         primary: primary,
                         callback: function(btn) {
-                            if (btn == 'buynow')
+                            if (btn == 'buynow' && '{{PUBLISHER_URL}}')
                                 window.open('{{PUBLISHER_URL}}', "_blank");
-                            else if (btn == 'contact')
+                            else if (btn == 'contact' && '{{SALES_EMAIL}}')
                                 window.open('mailto:{{SALES_EMAIL}}', "_blank");
                         }
                     });
@@ -1775,7 +1775,7 @@ define([
                 this.appOptions.canDownloadOrigin = false;
                 this.appOptions.canDownload       = this.permissions.download !== false;
                 this.appOptions.showSaveButton = this.appOptions.isEdit || !this.appOptions.isRestrictedEdit && this.appOptions.isPDFForm && this.appOptions.canDownload; // save to file or save to file copy (for pdf-form viewer)
-                this.appOptions.canSuggest     = !((typeof (this.editorConfig.customization) == 'object') && this.editorConfig.customization.suggestFeature===false);
+                this.appOptions.canSuggest     = false;
                 this.appOptions.canCopy        = this.permissions.copy !== false;
 
                 if (this.appOptions.isPDFForm && !this.appOptions.isEdit && !this.appOptions.isRestrictedEdit) {

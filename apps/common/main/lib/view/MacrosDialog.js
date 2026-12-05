@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Euro-Office contributors and Halo Business, see MODIFICATIONS.txt
  */
 
 /**
@@ -60,7 +61,7 @@ define([], function () {
                 id: 'macros-dialog',
                 title: this.textTitle,
                 header: true,
-                help: true,
+                help: false,
                 width: Math.min(810, innerWidth),
                 height: Math.min(512, innerHeight),
                 minwidth: 750,
@@ -888,7 +889,7 @@ define([], function () {
         },
         
         onHelp: function() {
-            window.open('https://api.onlyoffice.com/docs/macros/get-started/', '_blank')
+            // External macros documentation URL disabled in Halo Office.
         },
         onBtnClick: function(event) {
             this._handleInput(event.currentTarget.attributes['result'].value);

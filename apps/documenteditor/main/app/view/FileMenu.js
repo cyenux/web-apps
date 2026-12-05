@@ -32,6 +32,10 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+/*
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
+ */
 /**
  *    FileMenu.js
  *
@@ -456,8 +460,8 @@ define([
             this.miSettings[isVisible?'show':'hide']();
             isVisible = this.mode.canHelp;
             this.miHelp[isVisible ?'show':'hide']();
-            isVisible = this.mode.canSuggest;
-            this.miSuggest[isVisible ?'show':'hide']();
+            isVisible = false;
+            this.miSuggest.hide();
 
             // 5: Close button
             isVisible = this.mode.canBack;

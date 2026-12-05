@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Euro-Office contributors and Halo Business, see MODIFICATIONS.txt
  */
 /**
  * Date: 17.05.16
@@ -731,7 +732,7 @@ define([
                         args[0].enablePointerEvents(args[1]!=='start');
                     },
                     'help': function(){
-                        help && window.open(help, '_blank');
+                        help && !/^https?:\/\//i.test(help) && window.open(help, '_blank');
                     },
                     'docked': function(){
                         me.onPluginClose(plugin);
@@ -976,12 +977,13 @@ define([
                         if (pluginVisible)
                             pluginVisible = me.checkPluginVersion(apiVersion, item.minVersion);
 
-                        if (item.guid === "asc.{E6978D28-0441-4BD7-8346-82FAD68BCA3B}") {
-                            // item.tab = {
-                            //     "id": "view",
-                            //     "separator": true
-                            // }
-                            return; // hide macros plugin
+                        if (item.guid === "asc.{E6978D28-0441-4BD7-8346-82FAD68BCA3B}" ||
+                            item.guid === "asc.{8D67F3C5-7736-4BAE-A0F2-8C7127DC4BB8}" ||
+                            item.guid === "asc.{9DC93CDB-B576-4F0C-B55E-FCC9C48DD007}" ||
+                            item.guid === "asc.{9DC93CDB-B576-4F0C-B55E-FCC9C48DD777}" ||
+                            (item.group && item.group.name === "Manager")) {
+                            // hide macros plugin, plugin manager marketplace UI, and AI plugins
+                            return;
                         }
 
                         var props = {
@@ -1238,7 +1240,7 @@ define([
                     args[0].enablePointerEvents(args[1]!=='start');
                 },
                 'help': function(){
-                    help && window.open(help, '_blank');
+                    help && !/^https?:\/\//i.test(help) && window.open(help, '_blank');
                 },
                 'docked': function(frameId){
                     const docked_place = isPanel ? variation.type : !!variation.dockedPlace ? variation.dockedPlace : 'panelRight';
