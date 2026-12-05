@@ -129,9 +129,10 @@ define([], function () { 'use strict';
                 takeFocusOnClose: true,
                 scrollAlwaysVisible: true,
                 data: [
+                    { value: 2, displayValue: 'A4', size: [210, 297]},
+                    { value: 15, displayValue: 'F4 / Folio', size: [215, 330]},
                     { value: 0, displayValue: 'US Letter', size: [215.9, 279.4]},
                     { value: 1, displayValue: 'US Legal', size: [215.9, 355.6]},
-                    { value: 2, displayValue: 'A4', size: [210, 297]},
                     { value: 3, displayValue: 'A5', size: [148, 210]},
                     { value: 4, displayValue: 'B5', size: [176, 250]},
                     { value: 5, displayValue: 'Envelope #10', size: [104.8, 241.3]},

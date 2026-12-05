@@ -1386,6 +1386,23 @@ define([
                             restoreHeight: true,
                             items: [
                                 {
+                                    caption: 'A4',
+                                    subtitle: '21cm x 29,7cm',
+                                    template: pageSizeTemplate,
+                                    checkable: true,
+                                    toggleGroup: 'menuPageSize',
+                                    value: [210, 297],
+                                    checked: true
+                                },
+                                {
+                                    caption: 'F4 / Folio',
+                                    subtitle: '21,5cm x 33cm',
+                                    template: pageSizeTemplate,
+                                    checkable: true,
+                                    toggleGroup: 'menuPageSize',
+                                    value: [215, 330]
+                                },
+                                {
                                     caption: 'US Letter',
                                     subtitle: '21,59cm x 27,94cm',
                                     template: pageSizeTemplate,
@@ -1400,15 +1417,6 @@ define([
                                     checkable: true,
                                     toggleGroup: 'menuPageSize',
                                     value: [215.9, 355.6]
-                                },
-                                {
-                                    caption: 'A4',
-                                    subtitle: '21cm x 29,7cm',
-                                    template: pageSizeTemplate,
-                                    checkable: true,
-                                    toggleGroup: 'menuPageSize',
-                                    value: [210, 297],
-                                    checked: true
                                 },
                                 {
                                     caption: 'A5',

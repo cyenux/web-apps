@@ -2846,9 +2846,10 @@ define([], function () {
             this.menu = options.menu;
             
             this._defaultPaperSizeList = [
+                {value:'210|297',        displayValue:['A4', '21', '29,7', 'cm'], caption: 'A4', size: [210, 297]},
+                {value:'215|330',        displayValue:['F4 / Folio', '21,5', '33', 'cm'], caption: 'F4 / Folio', size: [215, 330]},
                 {value:'215.9|279.4',    displayValue:['US Letter', '21,59', '27,94', 'cm'], caption: 'US Letter', size: [215.9, 279.4]},
                 {value:'215.9|355.6',    displayValue:['US Legal', '21,59', '35,56', 'cm'], caption: 'US Legal', size: [215.9, 355.6]},
-                {value:'210|297',        displayValue:['A4', '21', '29,7', 'cm'], caption: 'A4', size: [210, 297]},
                 {value:'148|210',        displayValue:['A5', '14,8', '21', 'cm'], caption: 'A5', size: [148, 210]},
                 {value:'176|250',        displayValue:['B5', '17,6', '25', 'cm'], caption: 'B5', size: [176, 250]},
                 {value:'104.8|241.3',    displayValue:['Envelope #10', '10,48', '24,13', 'cm'], caption: 'Envelope #10', size: [104.8, 241.3]},
