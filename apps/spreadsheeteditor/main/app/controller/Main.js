@@ -3020,6 +3020,12 @@ define([
                     rec && arr.push(rec);
                 });
                 sLangs = _.uniq(arr);
+                ['en-US', 'id-ID'].forEach(function(pinned) {
+                    let code = Common.util.LanguageInfo.getLocalLanguageCode(pinned);
+                    if (code && me.languages.indexOf(code.toString()) > -1 && sLangs.indexOf(pinned) === -1) {
+                        sLangs.push(pinned);
+                    }
+                });
 
                 let recentKey = 'app-settings-recent-langs',
                     recentCount = Math.max(5, sLangs.length + 3);

@@ -1968,8 +1968,20 @@ define([
         },
 
         onNumberFormat: function(btn) {
-            if (this.api) 
-                this.api.asc_setCellStyle(btn.options.styleName);
+            if (this.api) {
+                if (btn.options.action === 'accounting-style' && this.api.asc_getLocale() === 0x0421) {
+                    var info = new Asc.asc_CFormatCellsInfo();
+                    info.asc_setType(Asc.c_oAscNumFormatType.Accounting);
+                    info.asc_setSeparator(false);
+                    info.asc_setSymbol(0x0421);
+                    info.asc_setDecimalPlaces(0);
+                    var format = this.api.asc_getFormatCells(info);
+                    if (format && format.length > 0)
+                        this.api.asc_setCellFormat(format[0]);
+                } else {
+                    this.api.asc_setCellStyle(btn.options.styleName);
+                }
+            }
 
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
             Common.component.Analytics.trackEvent('ToolBar', 'Number Format');
@@ -1989,6 +2001,8 @@ define([
                         info.asc_setType(Asc.c_oAscNumFormatType.Accounting);
                         info.asc_setSeparator(false);
                         info.asc_setSymbol(value);
+                        if (value === 0x0421)
+                            info.asc_setDecimalPlaces(0);
                         var format = this.api.asc_getFormatCells(info);
                         this.onCustomNumberFormat((format && format.length>0) ? format[0] : undefined, info);
                     }
@@ -1997,6 +2011,8 @@ define([
                     info.asc_setType(Asc.c_oAscNumFormatType.Accounting);
                     info.asc_setSeparator(false);
                     info.asc_setSymbol(item.value);
+                    if (item.value === 0x0421)
+                        info.asc_setDecimalPlaces(0);
                     var format = this.api.asc_getFormatCells(info);
                     if (format && format.length>0)
                         this.api.asc_setCellFormat(format[0]);

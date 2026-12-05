@@ -216,6 +216,12 @@ define([], function () {
             this.props.put_Lang(lang);
             var formats = this.props.get_FormatsExamples(),
                 arr = [];
+            if (lang === 0x0421 && Array.isArray(formats)) {
+                formats = formats.slice();
+                if (formats.indexOf('d MMMM yyyy') === -1) {
+                    formats.unshift('d MMMM yyyy');
+                }
+            }
             var store = this.listFormats.store;
             for (var i = 0, len = formats.length; i < len; i++)
             {

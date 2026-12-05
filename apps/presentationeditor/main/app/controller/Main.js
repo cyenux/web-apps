@@ -2428,6 +2428,11 @@ define([
                     rec && arr.push(rec.value);
                 });
                 sLangs = _.uniq(arr);
+                ['en-US', 'id-ID'].forEach(function(pinned) {
+                    if (_.findWhere(me.languages, {value: pinned}) && sLangs.indexOf(pinned) === -1) {
+                        sLangs.push(pinned);
+                    }
+                });
 
                 let recentKey = 'app-settings-recent-langs',
                     recentCount = Math.max(5, sLangs.length + 3);

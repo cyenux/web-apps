@@ -1709,6 +1709,10 @@ define([
                         style: 'min-width: 120px;',
                         items : [
                             {
+                                caption : me.txtRupiah,
+                                value   : 0x0421 // Rp id-ID
+                            },
+                            {
                                 caption : me.txtDollar,
                                 value   : 0x0409 // $ en-US
                             },
@@ -3940,6 +3944,7 @@ define([
         tipTextDirection: 'Text direction',
         textDirRtl: 'Right-to-Left',
         textDirLtr: 'Left-to-Right',
-        textDirContext: 'Context'
+        textDirContext: 'Context',
+        txtRupiah: 'Rp Indonesian Rupiah'
     }, SSE.Views.Toolbar || {}));
 });
