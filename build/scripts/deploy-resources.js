@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -57,8 +58,8 @@ function _encode(s) {
 
 const HELP_REPLACEMENTS = [
     [/\{\{COEDITING_DESKTOP\}\}/g,  _encode(process.env.COEDITING_DESKTOP)  || 'Подключиться к облаку'],
-    [/\{\{PLUGIN_LINK\}\}/g,        _encode(process.env.PLUGIN_LINK)        || 'https://api.onlyoffice.com/plugin/basic'],
-    [/\{\{PLUGIN_LINK_MACROS\}\}/g, _encode(process.env.PLUGIN_LINK_MACROS) || 'https://api.onlyoffice.com/plugin/macros'],
+    [/\{\{PLUGIN_LINK\}\}/g,        _encode(process.env.PLUGIN_LINK)        || ''],
+    [/\{\{PLUGIN_LINK_MACROS\}\}/g, _encode(process.env.PLUGIN_LINK_MACROS) || ''],
 ];
 
 // Resolve a cwd-relative JSON path (../apps/...) to an absolute path.

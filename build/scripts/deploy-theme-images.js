@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -10,7 +11,7 @@
 // Copies theme images into BUILD_ROOT, overwriting stock versions.
 //
 // Run after grunt (and after inline-svgs.js):
-//   THEME=euro-office node scripts/deploy-theme-images.js
+//   THEME=halo-office node scripts/deploy-theme-images.js
 //
 // Soft-skips (exit 0) if the theme img directory does not exist — supports
 // local dev where the theme repo may be absent.
@@ -22,7 +23,7 @@ const REPO_ROOT  = path.resolve(__dirname, '..', '..');
 const BUILD_ROOT = process.env.BUILD_ROOT
     ? path.resolve(process.env.BUILD_ROOT)
     : path.resolve(REPO_ROOT, 'deploy');
-const THEME      = process.env.THEME || 'euro-office';
+const THEME      = process.env.THEME || 'halo-office';
 
 const IMG_SRC = path.join(REPO_ROOT, 'theme', THEME, 'assets', 'img');
 

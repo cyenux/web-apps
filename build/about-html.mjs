@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: AGPL-3.0-only
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  */
 
 // Renders the About dialog text from theme/<THEME>/meta/about.json into HTML at build time.
@@ -41,25 +42,33 @@ const link = (href, label) => `<a href="${href}" target="_blank" class="external
 // document-server-package copies from the shipped LICENSE
 export const LOCAL_LICENCE_URL = '../../../LICENSE.txt';
 
-export function aboutHtml(theme = process.env.THEME || 'euro-office', { localLicenceUrl } = {}) {
+export function aboutHtml(theme = process.env.THEME || 'halo-office', { localLicenceUrl } = {}) {
   const { sourceUrl, blocks } = JSON.parse(fs.readFileSync(path.join(rootDir, 'theme', theme, 'meta', 'about.json'), 'utf8'));
   const commits = buildCommits();
   const date = buildDate();
   const main = commits[0];
-  const commitLink = ({ repo, sha }) => link(`${sourceUrl}/${repo}/commit/${sha}`, sha.slice(0, 7));
-  const urls = {
+  const hasSourceUrl = Boolean(sourceUrl);
+  const commitLink = ({ repo, sha }) => hasSourceUrl
+    ? link(`${sourceUrl}/${repo}/commit/${sha}`, sha.slice(0, 7))
+    : escape(sha.slice(0, 7));
+  const urls = hasSourceUrl ? {
     licenceUrl: main ? `${sourceUrl}/${main.repo}/blob/${main.sha}/LICENSE` : `${sourceUrl}/web-apps/blob/main/LICENSE`,
     sourceUrl:  main ? `${sourceUrl}/${main.repo}/tree/${main.sha}` : sourceUrl,
     // The packages ship MODIFICATIONS.txt; the link shows the commit history
     modificationsUrl: main ? `${sourceUrl}/${main.repo}/commits/${main.sha}` : sourceUrl,
-  };
+  } : {};
 
   const renderText = text => escape(text)
     .replace('{buildDate}', date)
     .replace(/\d{4}-\d{2}-\d{2}/g, '<span>$&</span>')
-    .replace(/\[([^\]]+)\]\(\{(\w+)\}\)/g, (_, label, key) => key === 'licenceUrl' && localLicenceUrl
-      ? `${link(localLicenceUrl, label)} (${link(urls.licenceUrl, 'GitHub')})`
-      : link(urls[key], label))
+    .replace(/\[([^\]]+)\]\(\{(\w+)\}\)/g, (_, label, key) => {
+      if (key === 'licenceUrl' && localLicenceUrl) {
+        return hasSourceUrl
+          ? `${link(localLicenceUrl, label)} (${link(urls.licenceUrl, 'GitHub')})`
+          : link(localLicenceUrl, label);
+      }
+      return urls[key] ? link(urls[key], label) : label;
+    })
     .replace(/\n/g, '<br>');
 
   const legal = blocks.map(block => {

@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: AGPL-3.0-only
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  */
 
 // Theme configuration for mobile webpack builds.
@@ -18,7 +19,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // __dirname = web-apps/build/, so '..' reaches web-apps root
 const rootDir = path.join(__dirname, '..');
 
-const theme = process.env.THEME || 'euro-office';
+const theme = process.env.THEME || 'halo-office';
 const configPath = path.join(rootDir, 'theme', theme, 'meta', 'config.json');
 
 let meta = {};
@@ -170,15 +171,15 @@ export function themeReplacements(productVersion) {
       replace: 'global.key = assignKey; window.key = assignKey;',
     },
     { search: tok('PRODUCT_VERSION'),         replace: productVersion,                                                                      flags: 'g' },
-    { search: tok('APP_TITLE_TEXT'),           replace: tv(process.env.APP_TITLE_TEXT,           'app_title',               'Euro Office'),  flags: 'g' },
-    { search: tok('COMPANY_NAME'),             replace: tv(process.env.COMPANY_NAME,             'company_name',            'ONLYOFFICE'),  flags: 'g' },
-    { search: tok('PUBLISHER_NAME'),           replace: tv(process.env.PUBLISHER_NAME,           'publisher_name',          'Ascensio System SIA'), flags: 'g' },
-    { search: tok('PUBLISHER_URL'),            replace: tv(process.env.PUBLISHER_URL,            'publisher_url',           'https://www.onlyoffice.com'), flags: 'g' },
-    { search: tok('PUBLISHER_ADDRESS'),        replace: tv(process.env.PUBLISHER_ADDRESS,        'publisher_address',       '20A-12 Ernesta Birznieka-Upisha street, Riga, Latvia, EU, LV-1050'), flags: 'g' },
-    { search: tok('PUBLISHER_PHONE'),          replace: tv(process.env.PUBLISHER_PHONE,          'publisher_phone',         '+371 633-99867'), flags: 'g' },
-    { search: tok('SUPPORT_EMAIL'),            replace: tv(process.env.SUPPORT_EMAIL,            'support_email',           'support@onlyoffice.com'), flags: 'g' },
-    { search: tok('SUPPORT_URL'),              replace: tv(process.env.SUPPORT_URL,              'support_url',             'https://support.onlyoffice.com'), flags: 'g' },
-    { search: tok('SALES_EMAIL'),              replace: tv(process.env.SALES_EMAIL,              'sales_email',             'sales@onlyoffice.com'), flags: 'g' },
+    { search: tok('APP_TITLE_TEXT'),           replace: tv(process.env.APP_TITLE_TEXT,           'app_title',               'Halo Office'),  flags: 'g' },
+    { search: tok('COMPANY_NAME'),             replace: tv(process.env.COMPANY_NAME,             'company_name',            'Halo Business'),  flags: 'g' },
+    { search: tok('PUBLISHER_NAME'),           replace: tv(process.env.PUBLISHER_NAME,           'publisher_name',          'Halo Business'), flags: 'g' },
+    { search: tok('PUBLISHER_URL'),            replace: tv(process.env.PUBLISHER_URL,            'publisher_url',           ''), flags: 'g' },
+    { search: tok('PUBLISHER_ADDRESS'),        replace: tv(process.env.PUBLISHER_ADDRESS,        'publisher_address',       ''), flags: 'g' },
+    { search: tok('PUBLISHER_PHONE'),          replace: tv(process.env.PUBLISHER_PHONE,          'publisher_phone',         ''), flags: 'g' },
+    { search: tok('SUPPORT_EMAIL'),            replace: tv(process.env.SUPPORT_EMAIL,            'support_email',           ''), flags: 'g' },
+    { search: tok('SUPPORT_URL'),              replace: tv(process.env.SUPPORT_URL,              'support_url',             ''), flags: 'g' },
+    { search: tok('SALES_EMAIL'),              replace: tv(process.env.SALES_EMAIL,              'sales_email',             ''), flags: 'g' },
     { search: tok('HELP_URL'),                 replace: tv(process.env.HELP_URL,                 'help_url',                ''),            flags: 'g' },
     { search: tok('HELP_CENTER_WEB_DE'),       replace: tv(process.env.HELP_CENTER_WEB_DE,       'help_center_web_de',      ''),            flags: 'g' },
     { search: tok('HELP_CENTER_WEB_SSE'),      replace: tv(process.env.HELP_CENTER_WEB_SSE,      'help_center_web_sse',     ''),            flags: 'g' },
@@ -212,16 +213,16 @@ export function themeFormVars() {
 export function themeDefines() {
   const about = aboutHtml(theme, { localLicenceUrl: LOCAL_LICENCE_URL });
   return {
-    __PUBLISHER_ADDRESS__: JSON.stringify(themeVal(process.env.PUBLISHER_ADDRESS, 'publisher_address', '20A-12 Ernesta Birznieka-Upisha street, Riga, Latvia, EU, LV-1050')),
-    __SUPPORT_EMAIL__:     JSON.stringify(themeVal(process.env.SUPPORT_EMAIL,     'support_email',     'support@onlyoffice.com')),
-    __SUPPORT_URL__:       JSON.stringify(themeVal(process.env.SUPPORT_URL,       'support_url',       'https://support.onlyoffice.com')),
-    __PUBLISHER_PHONE__:   JSON.stringify(themeVal(process.env.PUBLISHER_PHONE,   'publisher_phone',   '+371 633-99867')),
-    __PUBLISHER_URL__:     JSON.stringify(themeVal(process.env.PUBLISHER_URL,     'publisher_url',     'https://www.onlyoffice.com')),
-    __PUBLISHER_NAME__:    JSON.stringify(themeVal(process.env.PUBLISHER_NAME,    'publisher_name',    'Ascensio System SIA')),
-    __APP_TITLE_TEXT__:    JSON.stringify(themeVal(process.env.APP_TITLE_TEXT,    'app_title',         'ONLYOFFICE')),
-    __COMPANY_NAME__:      JSON.stringify(themeVal(process.env.COMPANY_NAME,      'company_name',      'ONLYOFFICE')),
-    __HELP_URL__:          JSON.stringify(themeVal(process.env.HELP_URL,          'help_url',          'https://helpcenter.onlyoffice.com')),
-    __SALES_EMAIL__:       JSON.stringify(themeVal(process.env.SALES_EMAIL,       'sales_email',       'sales@onlyoffice.com')),
+    __PUBLISHER_ADDRESS__: JSON.stringify(themeVal(process.env.PUBLISHER_ADDRESS, 'publisher_address', '')),
+    __SUPPORT_EMAIL__:     JSON.stringify(themeVal(process.env.SUPPORT_EMAIL,     'support_email',     '')),
+    __SUPPORT_URL__:       JSON.stringify(themeVal(process.env.SUPPORT_URL,       'support_url',       '')),
+    __PUBLISHER_PHONE__:   JSON.stringify(themeVal(process.env.PUBLISHER_PHONE,   'publisher_phone',   '')),
+    __PUBLISHER_URL__:     JSON.stringify(themeVal(process.env.PUBLISHER_URL,     'publisher_url',     '')),
+    __PUBLISHER_NAME__:    JSON.stringify(themeVal(process.env.PUBLISHER_NAME,    'publisher_name',    'Halo Business')),
+    __APP_TITLE_TEXT__:    JSON.stringify(themeVal(process.env.APP_TITLE_TEXT,    'app_title',         'Halo Office')),
+    __COMPANY_NAME__:      JSON.stringify(themeVal(process.env.COMPANY_NAME,      'company_name',      'Halo Business')),
+    __HELP_URL__:          JSON.stringify(themeVal(process.env.HELP_URL,          'help_url',          '')),
+    __SALES_EMAIL__:       JSON.stringify(themeVal(process.env.SALES_EMAIL,       'sales_email',       '')),
     __ABOUT_BUILD_INFO__:  JSON.stringify(about.buildInfo),
     __ABOUT_LEGAL__:       JSON.stringify(about.legal),
   };

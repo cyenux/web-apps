@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -207,9 +208,9 @@ function deployCommonEmbed() {
 
 (async () => {
     const { themeVal } = await import('../theme.config.mjs');
-    CUSTOMER_NAME  = themeVal(process.env.APP_CUSTOMER_NAME, 'company_name', 'Euro Office');
-    APP_TITLE_TEXT = themeVal(process.env.APP_TITLE_TEXT, 'app_title', 'Euro Office');
-    SUPPORT_URL    = themeVal(process.env.SUPPORT_URL, 'support_url', 'https://github.com/euro-office');
+    CUSTOMER_NAME  = themeVal(process.env.APP_CUSTOMER_NAME, 'company_name', 'Halo Business');
+    APP_TITLE_TEXT = themeVal(process.env.APP_TITLE_TEXT, 'app_title', 'Halo Office');
+    SUPPORT_URL    = themeVal(process.env.SUPPORT_URL, 'support_url', '');
 
     const { VENDORS } = await import('../vendor.manifest.mjs');
 

@@ -37,6 +37,7 @@ FROM web-base AS web-apps
 
     # Changes on every commit, so declared after the cacheable steps
     ARG BUILD_COMMITS
+    ARG THEME=halo-office
     RUN cd app/build && \
-        BUILD_ROOT=${BUILD_ROOT} PRODUCT_VERSION=${PRODUCT_VERSION} THEME=euro-office \
+        BUILD_ROOT=${BUILD_ROOT} PRODUCT_VERSION=${PRODUCT_VERSION} THEME=${THEME} \
         node scripts/build-pipeline.js

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -182,7 +183,7 @@ module.exports = { EDITORS, CFG_DIR, readEmbedSources, minifyEmbedSources };
 
 if (require.main === module) (async () => {
     const { themeVal } = await import('../theme.config.mjs');
-    PUBLISHER_URL = themeVal(process.env.PUBLISHER_URL, 'publisher_url', 'https://github.com/euro-office');
+    PUBLISHER_URL = themeVal(process.env.PUBLISHER_URL, 'publisher_url', '');
 
     for (const editor of EDITORS) {
         await buildEditor(editor);

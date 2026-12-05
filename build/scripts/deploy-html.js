@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -42,7 +43,7 @@ const DIRS = [
 
 async function main() {
     const { themeVal } = await import('../theme.config.mjs');
-    const APP_TITLE_TEXT = themeVal(process.env.APP_TITLE_TEXT, 'app_title', 'Euro Office');
+    const APP_TITLE_TEXT = themeVal(process.env.APP_TITLE_TEXT, 'app_title', 'Halo Office');
     let totalCopied = 0;
 
     for (const { editor, subpath } of DIRS) {

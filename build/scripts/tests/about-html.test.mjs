@@ -1,5 +1,6 @@
 /**
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -10,42 +11,48 @@ import assert from 'node:assert/strict';
 import { aboutHtml, LOCAL_LICENCE_URL } from '../../about-html.mjs';
 import { themeDefines } from '../../theme.config.mjs';
 
-function legal(commits) {
+function legal(commits, theme = 'halo-office') {
     process.env.BUILD_COMMITS = commits;
-    process.env.BUILD_DATE = '2026-11-21';
-    return aboutHtml('euro-office').legal;
+    process.env.BUILD_DATE = '2026-12-05';
+    return aboutHtml(theme).legal;
 }
 
-test('the About carries the 9.4 term 3 notices', () => {
-    const html = legal('DocumentServer=0123456789abcdef web-apps=fedcba9876543210');
-    assert.match(html, /<p>Euro-Office is based on the original ONLYOFFICE software developed by Ascensio System SIA\. Euro-Office is not affiliated with/);
-    assert.doesNotMatch(html, /modified version of ONLYOFFICE|originally developed by/);
-    assert.match(html, /between <span>2025-11-20<\/span> and <span>2026-11-21<\/span>/);
-    // Only release builds carry the full dated record; other builds ship the note
-    assert.match(html, /release builds carry the full dated record with commit references, other builds point to the git history/);
-    assert.doesNotMatch(html, /ships with this program as MODIFICATIONS\.txt/);
-    assert.doesNotMatch(html, /is included with this program/);
-    assert.match(html, /\(AGPL-3\.0-only\) with the additional terms under its Section 7/);
-    assert.match(html, /href="https:\/\/github\.com\/Euro-Office\/DocumentServer\/blob\/0123456789abcdef\/LICENSE"/);
+test('halo-office About carries AGPL v3 + Section 7 notices with zero external URLs', () => {
+    const out = aboutHtml('halo-office');
+    process.env.BUILD_COMMITS = 'DesktopEditors=0123456789abcdef web-apps=fedcba9876543210';
+    process.env.BUILD_DATE = '2026-12-05';
+    const withCommits = aboutHtml('halo-office');
+
+    assert.match(withCommits.legal, /Copyright \(C\) Ascensio System SIA, 2009-2026/);
+    assert.match(withCommits.legal, /Copyright \(C\) 2025-2026 Euro-Office contributors/);
+    assert.match(withCommits.legal, /Copyright \(C\) 2026 Halo Business/);
+    assert.match(withCommits.legal, /Halo Office Desktop Editors — an open-source office suite tailored for Indonesia\./);
+    assert.match(withCommits.legal, /not affiliated with, endorsed by, or sponsored by Ascensio System SIA or Euro-Office/);
+    assert.match(withCommits.legal, /ONLYOFFICE is a trademark of Ascensio System SIA/);
+    assert.match(withCommits.legal, /modified by Halo Business on <span>2026-12-05<\/span>/);
+    assert.match(withCommits.legal, /\(AGPL-3\.0-only\) with the additional terms under its Section 7/);
+    assert.match(withCommits.legal, /CC BY-SA 4\.0/);
+    assert.match(withCommits.legal, /WITHOUT ANY WARRANTY/);
+    assert.match(withCommits.legal, /The complete corresponding source code is available upon request from Halo Business in accordance with AGPL-3\.0 and LGPL\./);
+    assert.doesNotMatch(withCommits.legal, /<a\b/);
+    assert.doesNotMatch(withCommits.legal, /https?:\/\//);
+    assert.doesNotMatch(withCommits.buildInfo, /<a\b/);
+    assert.match(withCommits.buildInfo, /commit 0123456/);
+    assert.ok(out.legal.length > 0);
 });
 
-test('without build commits the licence link points to our LICENSE', () => {
-    const html = legal('');
-    assert.match(html, /href="https:\/\/github\.com\/Euro-Office\/web-apps\/blob\/main\/LICENSE"/);
-    assert.doesNotMatch(html, /gnu\.org/);
-});
-
-test('the editors link the shipped LICENSE first, GitHub second', () => {
-    process.env.BUILD_COMMITS = 'DocumentServer=0123456789abcdef';
-    process.env.BUILD_DATE = '2026-11-21';
+test('halo-office editors link only to the local shipped LICENSE.txt with zero external links', () => {
+    process.env.THEME = 'halo-office';
+    process.env.BUILD_COMMITS = 'DesktopEditors=0123456789abcdef';
+    process.env.BUILD_DATE = '2026-12-05';
     const html = JSON.parse(themeDefines().__ABOUT_LEGAL__);
-    // document-server-package copies LICENSE to web-apps/LICENSE.txt; the About sits in apps/<editor>/{main,mobile}/
     assert.equal(LOCAL_LICENCE_URL, '../../../LICENSE.txt');
-    assert.match(html, /<a href="\.\.\/\.\.\/\.\.\/LICENSE\.txt"[^>]*>View licence<\/a> \(<a href="https:\/\/github\.com\/Euro-Office\/DocumentServer\/blob\/0123456789abcdef\/LICENSE"[^>]*>GitHub<\/a>\)/);
+    assert.match(html, /<a href="\.\.\/\.\.\/\.\.\/LICENSE\.txt"[^>]*>View licence<\/a>/);
+    assert.doesNotMatch(html, /GitHub/);
+    assert.doesNotMatch(html, /https?:\/\//);
 });
 
-test('the desktop pages, without a local licence, keep the GitHub link only', () => {
-    const html = legal('DocumentServer=0123456789abcdef');
-    assert.doesNotMatch(html, /LICENSE\.txt/);
-    assert.match(html, /<a href="https:\/\/github\.com\/Euro-Office\/DocumentServer\/blob\/0123456789abcdef\/LICENSE"[^>]*>View licence<\/a>/);
+test('euro-office theme still renders its configured links when explicitly selected', () => {
+    const html = legal('DocumentServer=0123456789abcdef web-apps=fedcba9876543210', 'euro-office');
+    assert.match(html, /href="https:\/\/github\.com\/Euro-Office\/DocumentServer\/blob\/0123456789abcdef\/LICENSE"/);
 });

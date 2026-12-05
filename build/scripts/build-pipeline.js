@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 /**
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 'use strict';
 
-// Full grunt-free build pipeline for Euro Office web-apps.
+// Full grunt-free build pipeline for Halo Office web-apps.
 //
 // Usage (from web-apps/build/):
-//   PRODUCT_VERSION=9.2.1 BUILD_ROOT=/var/www/... THEME=euro-office node scripts/build-pipeline.js
+//   PRODUCT_VERSION=9.2.1 BUILD_ROOT=/var/www/... THEME=halo-office node scripts/build-pipeline.js
 //
 // Options (env vars):
 //   PRODUCT_VERSION  required; rejected if major < 6
 //   BUILD_ROOT       default: ../deploy (matches grunt's default)
 //   BUILD_NUMBER     default: GITHUB_RUN_NUMBER, then common.json.build
-//   THEME            default: euro-office
+//   THEME            default: halo-office
 //
 // Phase layout (wall-clock optimised):
 //   Sprites — before Phase 1:
@@ -60,7 +61,7 @@ const BUILD_NUMBER = String(
     process.env.BUILD_NUMBER || process.env.GITHUB_RUN_NUMBER || COMMON_JSON.build
 );
 
-const THEME = process.env.THEME || 'euro-office';
+const THEME = process.env.THEME || 'halo-office';
 
 // Default every child to production so mobile (webpack.config.js defaults to
 // 'development') and desktop (defaults to 'production') agree — without this the
@@ -235,7 +236,7 @@ async function main() {
     const wallStart = Date.now();
 
     process.stdout.write([
-        BOLD('Euro Office web-apps build pipeline'),
+        BOLD('Halo Office web-apps build pipeline'),
         `  BUILD_ROOT       ${BUILD_ROOT}`,
         `  PRODUCT_VERSION  ${PRODUCT_VERSION}`,
         `  BUILD_NUMBER     ${BUILD_NUMBER}`,

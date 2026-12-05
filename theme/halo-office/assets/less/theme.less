@@ -1,0 +1,44 @@
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
+ */
+
+// Halo Office Theme
+// This file is loaded AFTER the main LESS files, so it can override any variables.
+//
+// Build with: THEME=halo-office node scripts/build-pipeline.js
+
+// ==========================================================================
+// Theme Variables
+// ==========================================================================
+
+// Halo Office brand colors
+@nc-primary: #d91c16;
+@nc-primary-dark: #b3120e;
+@nc-primary-light: #ff2214;
+
+// Desktop editor identity colors for the narrow application accent strip.
+@halo-app-accent-height: 6px;
+@halo-app-accent-document: #446995;
+@halo-app-accent-spreadsheet: #3a8056;
+@halo-app-accent-presentation: #b75b44;
+@halo-app-accent-pdf: #aa5252;
+@halo-app-accent-drawing: #444796;
+
+// Logo paths (used by overrides.less)
+@theme-logo-light-url: '@{common-image-const-path}/header/halo_logo_light.svg';
+@theme-logo-dark-url: '@{common-image-const-path}/header/halo_logo_dark.svg';
+
+// About dialog logos
+@theme-about-logo-url: '@{common-image-const-path}/about/logo.svg';
+@theme-about-logo-dark-url: '@{common-image-const-path}/about/logo.svg';
+
+// Override brand colors
+@brand-primary: @nc-primary;
+
+// ==========================================================================
+// Load CSS Overrides
+// ==========================================================================
+
+@import "overrides.less";
