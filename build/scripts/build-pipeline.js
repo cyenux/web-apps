@@ -13,7 +13,7 @@
 //   PRODUCT_VERSION=9.2.1 BUILD_ROOT=/var/www/... THEME=halo-office node scripts/build-pipeline.js
 //
 // Options (env vars):
-//   PRODUCT_VERSION  required; rejected if major < 6
+//   PRODUCT_VERSION  required; rejected if missing, '0.0.0', or non-numeric major
 //   BUILD_ROOT       default: ../deploy (matches grunt's default)
 //   BUILD_NUMBER     default: GITHUB_RUN_NUMBER, then common.json.build
 //   THEME            default: halo-office
@@ -48,10 +48,10 @@ const BUILD_ROOT = process.env.BUILD_ROOT
 
 const PRODUCT_VERSION = process.env.PRODUCT_VERSION || COMMON_JSON.version;
 const PV_MAJOR = parseInt(PRODUCT_VERSION.split('.')[0], 10);
-if (isNaN(PV_MAJOR) || PV_MAJOR < 6) {
+if (!PRODUCT_VERSION || PRODUCT_VERSION === '0.0.0' || isNaN(PV_MAJOR) || PV_MAJOR < 0) {
     process.stderr.write(
-        `FATAL: PRODUCT_VERSION=${PRODUCT_VERSION} (major ${PV_MAJOR} < 6)\n` +
-        `Set PRODUCT_VERSION in the environment (e.g. PRODUCT_VERSION=9.2.1)\n`
+        `FATAL: invalid PRODUCT_VERSION=${PRODUCT_VERSION}\n` +
+        `Set PRODUCT_VERSION in the environment (e.g. PRODUCT_VERSION=0.1.0)\n`
     );
     process.exit(1);
 }

@@ -16,6 +16,23 @@ import { VENDORS } from '../../vendor.manifest.mjs';
 
 const SCRIPTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+test('build-pipeline allows 0.1.0 PRODUCT_VERSION', () => {
+    const res = spawnSync(process.execPath, ['-e', `require(${JSON.stringify(path.join(SCRIPTS, 'build-pipeline.js'))})`], {
+        encoding: 'utf8',
+        env: { ...process.env, PRODUCT_VERSION: '0.1.0' },
+    });
+    assert.equal(res.status, 0, res.stdout + res.stderr);
+});
+
+test('build-pipeline rejects 0.0.0 PRODUCT_VERSION', () => {
+    const res = spawnSync(process.execPath, ['-e', `require(${JSON.stringify(path.join(SCRIPTS, 'build-pipeline.js'))})`], {
+        encoding: 'utf8',
+        env: { ...process.env, PRODUCT_VERSION: '0.0.0' },
+    });
+    assert.equal(res.status, 1, res.stdout + res.stderr);
+    assert.match(res.stderr, /FATAL: invalid PRODUCT_VERSION=0\.0\.0/);
+});
+
 test('a task killed by a signal fails the phase', () => {
     const selfKill = `process.kill(process.pid, 'SIGKILL')`;
     const script = `
